@@ -31,3 +31,7 @@
 [和Spring profile的关系](和Spring profile的关系)
 
 [旧的client jar迁移过程](旧的client jar迁移过程)
+
+---
+
+[ChangeLog](ChangeLog)
