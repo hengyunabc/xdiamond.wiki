@@ -8,6 +8,8 @@
 
 [客户端高级配置](客户端高级配置)
 
+[支持spring-boot里的@ConfigurationProperties](支持spring-boot里的@ConfigurationProperties)
+
 [客户端获取配置的安全性保证](客户端获取配置的安全性保证)
 
 [排查问题](排查问题)
