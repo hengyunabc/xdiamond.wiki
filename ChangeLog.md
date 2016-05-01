@@ -1,3 +1,12 @@
+### v1.0.2
+
+2016-05-01
+
+* 禁掉fastjson的循环引用的支持，避免客户端可能出现反序列化失败 #6
+* 内置支持spring boot里的`@ConfigurationProperties`
+* 改进扫描Listener annotation的逻辑，避免`@Scope`为session/request的bean创建失败 #8
+* Xdiamond client默认所有线程为daemon
+
 
 ### v1.0.1 
 
