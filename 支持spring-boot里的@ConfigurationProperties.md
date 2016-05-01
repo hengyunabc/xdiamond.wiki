@@ -18,65 +18,11 @@ public class ClientExampleAnnotationConfig {
 ```
 当配置Properties里有`memcached.serverlist=localhost:11211` 这样子的配置，则会自动注入到`serverlist`这个field里。
 
-目前，xdiamond里原生还没有支持这个功能。不过想要支持的话，可以把xdiamond client里获取到的properties加入到Spring的`PropertySource` 里就可以了。
 
-```java
-/**
- * 
- * @author hengyunabc
- *
- */
-public class PropertySourcesAdderBean
-		implements InitializingBean, ApplicationContextAware, PriorityOrdered, BeanFactoryPostProcessor {
 
-	private Properties properties;
+在Xidamond client里提供了很方便的支持。只需要配置下面两个bean，就可以直接支持spring boot的基于前缀注入的功能了。
 
-	private ApplicationContext applicationContext;
-
-	public PropertySourcesAdderBean() {
-
-	}
-
-	public void afterPropertiesSet() throws Exception {
-
-		PropertiesPropertySource propertySource = new PropertiesPropertySource("xdiamond", this.properties);
-
-		Environment environment = applicationContext.getEnvironment();
-		if (environment instanceof ConfigurableEnvironment) {
-			ConfigurableEnvironment configurableEnvironment = (ConfigurableEnvironment) applicationContext
-					.getEnvironment();
-			configurableEnvironment.getPropertySources().addFirst(propertySource);
-		}
-	}
-
-	public Properties getProperties() {
-		return properties;
-	}
-
-	public void setProperties(Properties properties) {
-		this.properties = properties;
-	}
-
-	public void setApplicationContext(ApplicationContext applicationContext) throws BeansException {
-
-		this.applicationContext = applicationContext;
-
-	}
-
-	@Override
-	public int getOrder() {
-		return 0;
-	}
-
-	@Override
-	public void postProcessBeanFactory(ConfigurableListableBeanFactory beanFactory) throws BeansException {
-
-	}
-
-}
-```
-
-然后，在xml里配置上这个bean：
+详细的例子可以参考examples里面的`io.github.xdiamond.springboot.example.DemoApplication`。
 
 
 ```xml
@@ -92,7 +38,7 @@ public class PropertySourcesAdderBean
 		<property name="bSyncToSystemProperties" value="true"></property>
 	</bean>
 
-	<bean id="propertySources" class="io.github.xdiamond.example.PropertySourcesAdderBean">
+	<bean class="io.github.xdiamond.client.spring.PropertySourcesAdderBean">
 		<property name="properties">
 			<bean class="java.util.Properties" factory-bean="xDiamondConfig"
 				factory-method="getProperties">
