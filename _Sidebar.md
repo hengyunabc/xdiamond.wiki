@@ -14,7 +14,7 @@
 
 [排查问题](排查问题)
 
-[灰度发布 多个profile](灰度发布 多个profile)
+[灰度发布 多个profile](灰度发布-多个profile)
 
 ---
 
@@ -28,11 +28,11 @@
 
 ---
 
-[RESTful API](RESTful API)
+[RESTful API](RESTful-API)
 
-[和Spring profile的关系](和Spring profile的关系)
+[和Spring profile的关系](和Spring-profile的关系)
 
-[旧的client jar迁移过程](旧的client jar迁移过程)
+[旧的client jar迁移过程](旧的client-jar迁移过程)
 
 ---
 
